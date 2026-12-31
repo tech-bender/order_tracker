@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Order Grabber</title>
+  <link rel="stylesheet" href="lib/ui.css">
+</head>
+<body>
+  <div class="card">
+    <div class="row" style="justify-content: space-between">
+      <h1>Order Grabber</h1>
+      <button id="dashboard">Dashboard</button>
+    </div>
+    <p id="site" class="muted">Checking the active tab…</p>
+    <p id="coverage" class="muted" hidden></p>
+    <details>
+      <summary>Open an order history page</summary>
+      <ul id="links" style="margin:6px 0 0; padding-left:18px"></ul>
+    </details>
+  </div>
+
+  <div class="card">
+    <h2>Grab orders</h2>
+    <p id="stored" class="muted" style="margin-top:0"></p>
+    <label><input type="checkbox" id="onlyNew" checked> Only collect new orders</label>
+    <p class="muted" style="margin:2px 0 6px">Skips orders already kept. Orders from the last 3 weeks (they can still change) and orders that don't add up are fetched again.</p>
+    <label>Date range (optional)</label>
+    <div class="row">
+      <input type="date" id="from" aria-label="From date"> <span class="muted">to</span> <input type="date" id="to" aria-label="To date">
+    </div>
+    <div class="row" style="margin-top:10px">
+      <button id="grab" class="primary" disabled>Grab orders</button>
+      <button id="stop" hidden>Stop</button>
+      <button id="retry" hidden>Retry failed</button>
+    </div>
+    <p id="retryHint" class="status muted" role="status" hidden></p>
+    <div id="status" class="status" role="status" aria-live="polite" hidden></div>
+    <details id="failedBox" hidden>
+      <summary id="failedSummary"></summary>
+      <ul id="failedList" class="scroll"></ul>
+    </details>
+  </div>
+
+  <div class="card">
+    <h2>Export kept orders</h2>
+    <label for="exportStore">Store</label>
+    <select id="exportStore" class="wide"></select>
+    <label for="channel">Orders</label>
+    <select id="channel" class="wide">
+      <option value="">All</option>
+      <option value="online">Online only</option>
+      <option value="store">In store only</option>
+      <option value="warehouse">Warehouse only</option>
+    </select>
+    <label for="format">Format</label>
+    <select id="format" class="wide"></select>
+    <p class="muted" style="margin:6px 0">Uses the date range above when one is set.</p>
+    <button id="export" class="wide" disabled>Export</button>
+    <div id="exportStatus" class="status" role="status" aria-live="polite" hidden></div>
+  </div>
+
+  <div class="card">
+    <h2>Troubleshooting</h2>
+    <button id="sample" class="wide" disabled>Save sample of this page</button>
+    <p class="muted" style="margin:6px 0 0">A sample is for troubleshooting only and is still private: it holds this page and the data it loaded, so names, addresses, items and amounts in the page text and in the saved data remain. Treat the file as personal purchase data. Before saving: sign-in and token responses are skipped; values under keys such as token, secret, password, session, cookie, authorization, jwt, api key, bearer, signature, credential, auth, sid, otp and nonce, and token-like strings, are replaced with [redacted]; URL query strings and fragments are removed from the page address, the logged requests and the links and forms in the saved page; page script code, form field values, meta content and data-* values are removed. The file is saved to your download folder and sent nowhere.</p>
+  </div>
+
+  <script src="stores.js"></script>
+  <script src="providers/util.js"></script>
+  <script src="lib/db.js"></script>
+  <script src="lib/export.js"></script>
+  <script src="sidepanel.js"></script>
+</body>
+</html>

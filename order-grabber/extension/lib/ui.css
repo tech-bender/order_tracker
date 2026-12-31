@@ -1,0 +1,36 @@
+/* Shared look for the side panel and dashboard. Light and dark follow the system setting. */
+:root {
+  color-scheme: light dark;
+  --surface-0: #f6f6f4; --surface-1: #ffffff; --border: #e2e2de;
+  --text-primary: #1c1c1c; --text-secondary: #5f5f5f; --accent: #257de0; --accent-text: #ffffff;
+  --warn-bg: #fff4d6; --error-bg: #fde8e8; --ok-bg: #e7f5ea;
+  --s-target: #257de0; --s-amazon: #f47230; --s-costco: #00b894; --s-samsclub: #f2a600;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --surface-0: #111111; --surface-1: #191919; --border: #2e2e2e;
+    --text-primary: #efefef; --text-secondary: #9c9c9c; --accent: #338ced;
+    --warn-bg: #3a3014; --error-bg: #3d1c1c; --ok-bg: #16301c;
+    --s-target: #338ced; --s-amazon: #e76624; --s-costco: #00a888; --s-samsclub: #d28e05;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; font: 13px/1.45 system-ui, sans-serif; background: var(--surface-0); color: var(--text-primary); }
+h1 { font-size: 16px; margin: 0; }
+h2 { font-size: 13px; margin: 0 0 8px; color: var(--text-secondary); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+.card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 8px; padding: 12px; margin: 10px; }
+.row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.muted { color: var(--text-secondary); }
+label { display: block; margin: 6px 0 2px; }
+input[type=date], select, input[type=search] { font: inherit; padding: 5px 6px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface-1); color: var(--text-primary); }
+button { font: inherit; padding: 7px 12px; border-radius: 6px; border: 1px solid var(--border); background: var(--surface-1); color: var(--text-primary); cursor: pointer; }
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
+button:disabled { opacity: .5; cursor: not-allowed; }
+.wide { width: 100%; }
+.status { white-space: pre-wrap; padding: 8px; border-radius: 6px; background: var(--surface-0); margin-top: 8px; }
+.status.error { background: var(--error-bg); }
+.status.warn { background: var(--warn-bg); }
+.status.ok { background: var(--ok-bg); }
+.swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+.scroll { max-height: 220px; overflow: auto; margin: 6px 0 0; padding-left: 18px; }
+a { color: var(--accent); }

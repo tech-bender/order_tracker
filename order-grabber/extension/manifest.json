@@ -1,0 +1,77 @@
+{
+  "manifest_version": 3,
+  "name": "Order Grabber",
+  "version": "0.3.0",
+  "description": "Keeps your own order history from Target and Costco (Amazon and Sam's Club coming) in this browser and exports it. Nothing leaves your computer.",
+  "host_permissions": [
+    "https://www.target.com/*",
+    "https://www.amazon.com/*",
+    "https://www.costco.com/*",
+    "https://www.samsclub.com/*",
+    "https://api.target.com/*"
+  ],
+  "action": {
+    "default_title": "Order Grabber"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.target.com/orders*",
+        "https://www.target.com/account/*",
+        "https://www.amazon.com/your-orders/*",
+        "https://www.amazon.com/gp/your-account/*",
+        "https://www.amazon.com/gp/css/*",
+        "https://www.costco.com/myaccount/*",
+        "https://www.costco.com/OrderStatusCmd*",
+        "https://www.samsclub.com/account/*",
+        "https://www.samsclub.com/orders*",
+        "https://www.samsclub.com/order/*",
+        "https://www.samsclub.com/en/orders*",
+        "https://www.samsclub.com/en/account*"
+      ],
+      "js": [
+        "lib/redact.js",
+        "stores.js",
+        "providers/util.js",
+        "providers/target.js",
+        "providers/costco.js",
+        "providers/amazon.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://www.target.com/orders*",
+        "https://www.target.com/account/*",
+        "https://www.amazon.com/your-orders/*",
+        "https://www.amazon.com/gp/your-account/*",
+        "https://www.amazon.com/gp/css/*",
+        "https://www.costco.com/myaccount/*",
+        "https://www.costco.com/OrderStatusCmd*",
+        "https://www.samsclub.com/account/*",
+        "https://www.samsclub.com/orders*",
+        "https://www.samsclub.com/order/*",
+        "https://www.samsclub.com/en/orders*",
+        "https://www.samsclub.com/en/account*"
+      ],
+      "js": [
+        "lib/redact.js",
+        "mainworld.js"
+      ],
+      "world": "MAIN",
+      "run_at": "document_start"
+    }
+  ],
+  "permissions": [
+    "sidePanel",
+    "storage",
+    "unlimitedStorage"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  }
+}

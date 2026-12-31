@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Order Grabber – Your spending</title>
+  <link rel="stylesheet" href="lib/ui.css">
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <main>
+    <header class="row" style="justify-content: space-between">
+      <h1 style="font-size:20px">Your spending</h1>
+      <div class="row">
+        <button id="importBtn">Import saved files…</button>
+        <input type="file" id="importFile" accept=".json,application/json" multiple hidden>
+        <select id="clearStore" aria-label="Store to clear"></select>
+        <button id="clearBtn">Clear kept orders</button>
+      </div>
+    </header>
+    <div id="notice" class="status" role="status" aria-live="polite" hidden></div>
+    <p id="usage" class="muted" style="margin:6px 0 0"></p>
+    <nav aria-label="Dashboard">
+      <a href="#/overview">Overview</a>
+      <a href="#/orders">Orders</a>
+      <a href="#/items">Items</a>
+    </nav>
+
+    <div class="row filters">
+      <div class="row" id="storeChips" role="group" aria-label="Stores"></div>
+      <select id="period" aria-label="Period">
+        <option value="all">All time</option>
+        <option value="12">Last 12 months</option>
+        <option value="ytd">This year</option>
+        <option value="last">Last year</option>
+      </select>
+      <select id="channelFilter" aria-label="Order type">
+        <option value="">Online, in store and warehouse</option>
+        <option value="online">Online only</option>
+        <option value="store">In store only</option>
+        <option value="warehouse">Warehouse only</option>
+      </select>
+    </div>
+
+    <div id="overview">
+      <section class="tiles">
+        <div class="tile"><div class="muted">Total spent</div><div class="big" id="kTotal">–</div></div>
+        <div class="tile"><div class="muted">Orders</div><div class="big" id="kOrders">–</div></div>
+        <div class="tile"><div class="muted">Avg order</div><div class="big" id="kAvg">–</div></div>
+        <div class="tile"><div class="muted">Avg / month</div><div class="big" id="kMonth">–</div></div>
+      </section>
+
+      <section class="card">
+        <h2>Spending by month</h2>
+        <div id="legend" class="row legend"></div>
+        <div id="chart" class="chart"></div>
+        <details><summary>Show as table</summary><div id="monthTable"></div></details>
+      </section>
+
+      <div class="grid2">
+        <section class="card">
+          <h2>Spend by store</h2>
+          <div id="byStore"></div>
+        </section>
+        <section class="card">
+          <h2>Needs attention</h2>
+          <div id="attention"></div>
+        </section>
+      </div>
+
+      <section class="card">
+        <h2>Most bought</h2>
+        <div id="mostBought"></div>
+      </section>
+    </div>
+    <div id="itemsPage" hidden>
+      <section class="card">
+        <div class="row">
+          <h2>Items</h2>
+          <input id="itemSearch" type="search" placeholder="Search items or item ID" aria-label="Search items">
+          <select id="itemSort" aria-label="Sort items">
+            <option value="recent">Recently bought</option>
+            <option value="spent">Highest spend</option>
+            <option value="frequency">Most orders</option>
+            <option value="name">Name A–Z</option>
+          </select>
+        </div>
+        <div id="catalog"></div>
+      </section>
+      <section class="card">
+        <h2>Price history</h2>
+        <div id="inflation"></div>
+        <div class="row" style="justify-content: space-between; margin: 10px 0 6px">
+          <p class="muted" style="margin:0">Unit price you paid each time you bought the same item (receipt line ÷ quantity). Prices are before promotions: Target Circle offers and Costco instant savings are not in line prices, and returns are left out.</p>
+          <label class="nowrap"><input type="checkbox" id="steadyToo"> Include items whose price never changed</label>
+        </div>
+        <div id="priceWatch"></div>
+      </section>
+    </div>
+    <div id="ordersPage" hidden>
+      <section class="card" id="calendar">
+        <div class="row">
+          <button id="older" aria-label="Earlier month with orders">‹</button>
+          <select id="month" aria-label="Month with orders"></select>
+          <button id="newer" aria-label="Later month with orders">›</button>
+          <span id="monthSpend"></span>
+          <a href="#/orders" id="allDays">All dates</a>
+        </div>
+        <div id="days"></div>
+      </section>
+      <section class="card" id="receipts">
+        <div class="row" style="justify-content: space-between">
+          <h2 id="orderHeading">Orders</h2>
+          <input type="search" id="search" placeholder="Search items or order number" aria-label="Search orders">
+        </div>
+        <div class="row" style="margin:4px 0 8px">
+          <select id="exportFormat" aria-label="Export format"></select>
+          <button id="exportView">Export this view</button>
+          <button id="exportSelected" disabled>Export selected (0)</button>
+          <span id="hiddenPicked" class="muted" hidden></span>
+        </div>
+        <div id="orders"></div>
+      </section>
+    </div>
+  </main>
+  <div id="tip" class="tip" hidden></div>
+  <script src="stores.js"></script>
+  <script src="providers/util.js"></script>
+  <script src="lib/db.js"></script>
+  <script src="lib/export.js"></script>
+  <script src="lib/pricestats.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>

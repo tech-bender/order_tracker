@@ -1,0 +1,6 @@
+{
+  "name": "order-grabber",
+  "private": true,
+  "description": "Order Grabber browser extension (extension/) and its tests (tests/).",
+  "scripts": { "test": "node --test tests/" }
+}
